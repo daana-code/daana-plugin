@@ -26,6 +26,10 @@ component routes are repository scaffolding, not portable provider defaults.
 - DAB and DAR concerns route back through
   [`ANALYTICS_PLAYBOOK.md`](../ANALYTICS_PLAYBOOK.md), not into landing.
 
+Use the client workflow for the specific acquisition mechanism. A project
+can mix dlt, native exports and other producers. Package state applies only
+to the steps that own those packages.
+
 ## Hard constraints
 
 - Preserve complete provider values. Do not rename, default, repair, enrich, or
@@ -43,5 +47,5 @@ component routes are repository scaffolding, not portable provider defaults.
 
 Add or update provider-scoped, credential-free tests and run the bound landing
 gate. Local schema and envelope proof does not authorize a
-provider read or BigQuery write. Live work requires fresh exact authorization
+provider read or warehouse write. Live work requires fresh exact authorization
 and post-load source, row-count, schema, lineage, and coverage reconciliation.

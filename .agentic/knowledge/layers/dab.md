@@ -52,11 +52,11 @@ branches; prove that the intended exclusion survives the actual generated query.
 ## Generated relationships and filters
 
 Read complete generated SQL/DDL, not just validate output or a SELECT fragment.
-Record key types, scalar expression placement, time expressions, combined filters
+Record key types, scalar expression placement, time expressions, resolved filters
 and target resolution. An expression that works in SELECT may be invalid in the
 generator's WHERE context; dry-run that context and then the full action under
-the approved read protocol. Unknown accepted YAML fields may be ignored rather
-than supported; inspect whether they influence output.
+the approved read protocol. Check [authoring mechanics](../../../.agents/skills/dab/references/daana-authoring.md)
+for the selected compiler's filter overrides and field validation.
 
 For N:1, count active targets per source at a common effective instant, including
 ties. Do not count distinct targets over all history and call that cardinality.
@@ -82,12 +82,12 @@ to test. Record rows before/after, oldest post-run `ver_tmstp`, generated statem
 and exact pipeline windows. Counts alone cannot distinguish retained history from
 clear-and-re-emission. Confirm the metadata column meanings before using them.
 
-Once established, check that every affected pipeline's run under the canonical
-`workflow_num_id` ended `row_st = 'C'` (completed) or `'S'` (skipped: nothing
+Once established, check that every affected pipeline's run under the expected
+workflow ended `row_st = 'C'` (completed) or `'S'` (skipped: nothing
 above the watermark, which does not move), alongside procedure identity and
 window boundaries. A skipped run loaded nothing; do not count it as missing or
-as loaded. Completions only under another workflow identity are a lineage warning;
-multiple IDs alone do not prove duplicate data. Compare duplicate populations and
+as loaded. In rc.8, prior completions under another workflow can supply the
+same procedure's watermark. Compare duplicate populations and
 load/version stamps before proposing a repair. No diagnostic recipe grants repair
 authority, and no new workflow is a harmless selector until that behavior is proven.
 
@@ -100,8 +100,7 @@ levels; report each rather than promoting one to another.
 Resolve the dated inventory through **DAB evidence qualifications and refresh
 scope** in project context. Record observation date, full executable/image hash
 (including embedded engine/override), generator mode, configuration revision,
-command, result and omissions. From the 1.0 release candidate, Daana CLI is one
-executable, `daana`, with its engine built in and one generator: its
+command, result and omissions. For the embedded Daana CLI, its
 `daana --version` output and SHA-256 identify it. Empty development version
 stamps do not identify an executable. Re-verify the affected mechanism when any of those inputs or source
 semantics change; one local candidate does not establish another deployment.

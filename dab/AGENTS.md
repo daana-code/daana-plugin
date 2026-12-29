@@ -46,7 +46,7 @@ executing engine's attribute-NULL storage and relationship-NULL behavior
 separately before relying on either.
 
 Inspect relationship expressions in their complete generated context: scalar
-placement, target types, effective time and combined table/attribute filters.
+placement, target types, effective time and the resolved pipeline filter.
 A focused WHERE-context dry-run is an early check, not proof of the whole action.
 Static acceptance of a field does not establish that the generator uses it.
 
@@ -80,7 +80,8 @@ at a common observation boundary. Scope checks to the mechanism; record omission
 instead of substituting a fixed query-count checklist.
 
 For an N:1 relationship, prove at most one active target per source at an effective
-instant, including same-time ties. Multiple targets across history are not by
+instant, including same-time ties. Check the reverse direction for 1:N and both
+for 1:1. Multiple targets across history are not by
 themselves a violation. Establish serving/set semantics before interpreting rows.
 Check clearing/deletion transitions, duplicate populations and unchanged controls
 where relevant. Verify canonical-workflow pipeline completion and window lineage

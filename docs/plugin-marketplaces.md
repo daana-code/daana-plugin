@@ -85,7 +85,7 @@ The package's `.claude-plugin/plugin.json` lives at the root of the exported
 repository, so the plugin path is the repository root. Directory validation has
 requirements beyond `claude plugin validate --strict`, including release metadata
 and licensing. Declare Daana CLI as the DAB/DAR execution dependency, distinguish
-the project generator and Dataform used by DAS, and name the supported Claude Code
+the DAS CLI and configured dbt or Dataform executor, and name the supported Claude Code
 surface clearly; do not advertise web-only execution as tested.
 
 Version 0.1.1 includes the website's existing 512×512 PNG brand asset, unchanged,

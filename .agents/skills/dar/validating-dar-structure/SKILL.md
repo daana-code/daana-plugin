@@ -12,7 +12,7 @@ artifact, config, layout and restrictions before choosing a lane.
 ## Lane 1: local, credential-free
 
 1. Establish the baseline, expected diff classes and approved design. Run the
-   bound shape/graph check, lint and offline compile (the reference's
+   bound schema/graph/model check, lint and offline compile (the reference's
    `dar apply --dry-run` plan or `dar generate --preview` SQLX), capturing exits
    and complete output. Compile once per candidate/configuration to a fresh
    output path.

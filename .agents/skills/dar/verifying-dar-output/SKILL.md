@@ -27,7 +27,9 @@ independent local arithmetic or review of supplied evidence.
    limits instead of reporting drift as loss or success.
 4. Check expressible grain constraints, NULL keys, temporal non-overlap where
    required, effective-time N:1, M:N fan-out, unmatched dimensions and exact
-   endpoints. Compare dimension partitions as well as totals: a wrong as-of join
+   endpoints. For rc.8, distinguish latest-link `changes: never` from tracked
+   relationships. Recheck output constraints after subsequent loads. Compare
+   dimension partitions as well as totals: a wrong as-of join
    can preserve the total while assigning values to the wrong slice.
 5. Trace one bounded load-bearing result per new upstream entity through DAB
    mappings and DAS to raw/landing, explaining filters, identity, casts and time.

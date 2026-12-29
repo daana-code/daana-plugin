@@ -1,59 +1,49 @@
 ---
 name: validating-das-structure
-description: Use when checking DAS contracts, generated drift, Dataform compilation, or BigQuery SQL analysis before a PR or operation.
+description: Check a DAS CLI plan, generated drift, dialect capabilities, dbt models, Dataform SQLX, dependencies and compiled SQL before publication.
 ---
 
-# Validating DAS structure
+# Validate the DAS project
 
-First read the [project binding procedure](../../shared/references/project-bindings.md); use the task
-repository's context, even when this skill is installed elsewhere.
+Read the [task project bindings](../../shared/references/project-bindings.md),
+the pinned version and the project's DAS checks. Derive commands from its
+wrapper, template and installed help. Never use another project's connection.
 
-Read the **DAS commands and credential mechanisms** in project context.
-Report the two lanes separately; local success never implies cloud analysis or
-mapped-data correctness.
+## Local checks
 
-## Lane A: credential-free local checks
+1. Read the contract, configuration, selected profile and connection. Inspect
+   the resolved `plan` and available `render` output. Verify the intended source,
+   layout, names, grain, key, time, deletion, ordering and materialization.
+2. For a mapping change, exercise the affected contracts and direct dependents.
+   For shared compiler or configuration changes, cover all affected routes and
+   run the bound regression suite. Keep any mandatory host gates.
+3. Compare managed output with clean generation, including unexpected files.
+   Prefer check mode for diagnosis. For an intentional edit, list expected
+   changes before regenerating. Preserve handwritten models. Remove obsolete
+   generated files only after verifying ownership, absence in clean generation
+   and scope for deletion.
+4. Compile through the configured executor. Standalone ADSS exposes
+   `run-dbt` and `run-dataform` with `--compile-only` on supported routes.
+   A host may require its own compile command to include handwritten dependencies.
+   Capture the graph once per configuration and window. Check exits and errors.
+   Inspect dbt models, refs, hooks and tests or Dataform actions, operations and
+   assertions. Check both seed and incremental behavior when relevant. An empty
+   incremental SELECT can be intentional when a hook performs the merge.
+5. Compare model and dependency sets, full paths and types, canonical metadata,
+   filters, suffixes, ties and delete handling. A shared event history must be
+   upstream of every derived model and free of cycles. Check explicit failure
+   for unsupported engine and executor combinations.
 
-1. Record revision/worktree status and changed scope. Run the bound contract,
-   generator drift, compile and integration gates; do not regenerate as a
-   diagnostic step that masks drift.
-2. Inspect missing, extra and byte-changed managed files. The file-set comparison
-   matters as much as bytes. Classify intended changes, preserve handwritten
-   files, and route orphan deletion through contract-authoring authorization.
-3. Capture compiled JSON once for the configuration. Check compiler exit status,
-   errors, named expected actions, query/config and dependency targets. Inspect
-   more of the saved graph without recompiling. Refresh capture after inputs change.
+## Connected analysis
 
-Stop this lane on failed checks, unexplained output or absent expected actions.
-Missing credentials do not block it. Deliver logs and graph evidence even if the
-cloud lane is unavailable.
+Use [querying-warehouse](../../shared/querying-warehouse/SKILL.md) within the
+approved read scope. Analyze exact statements with the bound client and schema.
+Separate missing dependencies, invalid SQL, access failures and checks not run.
+A missing relation can hide later errors. Label any analysis with substituted
+inputs as a diagnostic and identify what it cannot prove. Never create missing
+tables as a side effect of verification.
 
-## Lane B: credentialed, read-only cloud analysis
-
-1. Use [querying-warehouse](../../shared/querying-warehouse/SKILL.md) and verify the
-   actual client principal. Obtain the authorized analysis scope; identify the
-   script's credentials and query inventory before invocation.
-2. Run the bound dry-run lane or approved exact compiled queries against live
-   dependencies. Separate PASS, named missing-relation GAP, SQL/permission
-   FAILURE and NOT ANALYZED. A first missing dependency can hide later errors;
-   a gap is not an implicit pass or permission to build its dependency.
-3. Independently classify each result's origin: introduced, pre-existing or
-   unknown. If needed, analyze an isolated base revision with the same client,
-   snapshot/settings and query inventory; compare failure lists. Use a separate
-   worktree/export, not stash/pop of shared user files. Changing warehouse state
-   between runs limits causal attribution and must be disclosed.
-4. Report expected gaps by exact relation and dependent, distinct inventory,
-   other failures and exit status. Nonzero-with-reviewed-gaps is a precise
-   incomplete result, not a green whole-graph verdict. Do not replace missing
-   relations with an invented SQL inliner.
-
-Stop on unapproved external scope, wrong principal, new unexplained errors or
-gaps outside the reviewed inventory. Do not repair pre-existing failures inside
-an unrelated PR; disclose them.
-
-## Handoff
-
-Produce revision/configuration, local results, graph checks, cloud result/origin
-matrix and omissions. State what compilation cannot prove: JSON path presence,
-cast survival, historical coverage, physical target state or latest winners.
-Use [validating-das-data](../validating-das-data/SKILL.md) for that separate work.
+Report revision, selection, generated diff, local and connected results, and
+remaining gaps. Use [data validation](../validating-das-data/SKILL.md) to
+establish actual values and [execution](../running-das-actions/SKILL.md) for
+reviewed operations.

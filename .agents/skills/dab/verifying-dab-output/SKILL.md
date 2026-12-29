@@ -36,15 +36,24 @@ For a review, use fresh read-only context and retain that distinction in the rep
    clearing/deletion and unmatched relationships. A missing all-NULL atomic row
    and a NULL member in an otherwise populated group are different cases. Check
    the tested strategy/load phase before judging expected absence or clearing.
-5. For N:1, reconstruct active target sets at an effective instant, including
-   tied targets; multiple targets over all history are not themselves a violation.
+   For rc.8, compare effective time, precedence and version in that order.
+   Check whether the winning statement ends the value before filtering to
+   active rows. Include NULL-valued tombstones and subsequent reactivation.
+5. Reconstruct active links per relationship type at an instant. For rc.8,
+   check whole delivered sets for MANY_TO_MANY or omitted cardinality, per
+   target for ONE_TO_MANY and per row for MANY_TO_ONE or ONE_TO_ONE. Check
+   tied targets against the approved cardinality in each constrained direction.
+   For a set, verify common effective and precedence times and test a delivery
+   with all members ended. A NULL target ends no link. For FULL snapshots,
+   distinguish disappearance from explicit tombstones. For INCREMENTAL,
+   test that a late row with an earlier effective time leaves a later end intact.
    After an entity rebuild inspect incoming relationships from other entities and
    outgoing ones, including dangling identifiers and changed surrogate bindings.
 6. For daily flows, reconcile every required day including zero/equal-value days
    and totals at the approved grain. Never sum a compacted change-only history
    as though it were a complete daily series.
-7. For operations, inspect completed rows under canonical workflow/procedure
-   identity and the established window semantics. Compare before/after rows and
+7. For operations, use the [lineage reference](../references/focal-investigation.md)
+   to check the selected and required runs, including skips. Compare before/after rows and
    oldest version stamp for refresh characterization. Unexpected workflow identity
    or epoch starts need investigation; multiple workflow IDs alone do not prove
    duplicate data. State unchanged controls and all untested mechanisms.

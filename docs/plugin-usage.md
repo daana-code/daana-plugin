@@ -10,7 +10,7 @@ for that executable or a hosted warehouse service.
 1. For DAB and DAR execution, install the Daana CLI artifact selected by your
    project using its official distribution instructions. Record its path/version
    or digest and supported commands in project context. DAS skills use the
-   project's own generator and Dataform, not a Daana CLI `das` command; ingestion
+   project's DAS CLI and configured dbt or Dataform executor. Ingestion
    uses the project's acquisition tools. Do not assume tools or capabilities from
    another project.
 2. Use a current Claude Code or Codex client. The packaging record identifies
@@ -24,8 +24,8 @@ Missing CLI prevents CLI execution, not useful offline interviews or model revie
 Installing the plugin does not authorize any warehouse operation.
 
 Read the [release scope](release-notes.md) for tested and untested capabilities.
-DAR execution requires a DAR-capable artifact and remains experimental; the DAB
-authoring trials do not establish DAR runtime support. See
+DAR execution requires a DAR-capable artifact and a compatible deployed DAB.
+Check the installed CLI's command support and the target's catalog. See
 [data handling and support](plugin-data-handling.md) before sharing sensitive inputs.
 
 ## Install from the public GitHub marketplace

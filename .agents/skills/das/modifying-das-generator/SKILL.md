@@ -1,59 +1,51 @@
 ---
 name: modifying-das-generator
-description: Use when changing DAS generator behavior, source-shape mechanics, contract validation rules, or generated-output regression tests.
+description: Change the shared DAS compiler, validator, layout mechanism, dialect or executor, and test the behavior across project routes.
 ---
 
-# Modifying the DAS generator
+# Change the DAS compiler
 
-First read the [project binding procedure](../../shared/references/project-bindings.md); use the task
-repository's context, even when this skill is installed elsewhere.
+Read the [task bindings](../../shared/references/project-bindings.md) and
+the project’s DAS code and coverage map. Identify the compiler version, where
+it is maintained, and how the host selects it. Work on the owning source branch.
+A pinned checkout, generated SQL and a retired generator are poor places to patch.
 
-Read the **DAS code and coverage map** in project context
-and current shape restrictions. Contract authors express source structure;
-physical adapters extract it; shared assembly owns generic history. A provider
-business rule belongs in neither adapter nor assembly.
+## Localize before implementing
 
-## Procedure
+Reproduce the smallest failing case through the installed entrypoint. Inspect the
+resolved plan and the first representation where the behavior diverges.
 
-1. Reproduce the defect and locate ownership: acquisition value, authored path,
-   physical extraction, validator vocabulary, or shared model assembly. Fix only
-   the requested owning layer. Record the donor mechanism and adaptations rather
-   than porting unrelated provider branches.
-2. Capture the base revision, clean generated file set/bytes and compiled graph
-   outside managed roots. Declare expected diff classes and invariant outputs.
-   Do not stash, reset or overwrite someone else's work to obtain a baseline.
-3. Add a focused fixture/test and observe the expected failure before production
-   code changes. Vocabulary changes need valid and invalid examples with stable
-   rule IDs. List every removed/retained/added ID and each fixture's disposition;
-   flip formerly-invalid accepted vocabulary rather than quietly deleting proof.
-4. Use the code map: registry for physical defaults, rule collection for allowed
-   vocabulary, shared emitter/resolvers for common SQL. Keep full-path child
-   resolution, explicit overrides and canonical metadata order intact. Remove
-   dead symbols only after per-symbol caller checks, not a file-level guess.
-5. Select tests from a coverage matrix for the actual changed mechanism:
-   each bound shape, supported and rejected materializations, nested depth and
-   repeated modes, filters if touched, composite/nullable keys, replay identity
-   and the bound latest/history relationship. Do not import one project's
-   incremental rejection or history assembly into another implementation. A gap gets a focused
-   test; an unsupported combination gets rejection, not advertised support.
-6. Make the narrow change, run focused tests, regenerate and run
-   [structural validation](../validating-das-structure/SKILL.md). Compare output
-   set and bytes against the saved baseline, normalizing only the predeclared
-   substitutions. Unexpected residue is a finding to investigate, not another
-   normalization rule. Perform semantic proof separately where values can change.
+| Symptom | Start with |
+| --- | --- |
+| Missing or corrupted landed observation | Client acquisition and completion evidence |
+| New physical field name, epoch unit or capture policy | Existing layout, profile or contract settings |
+| Wrong contract acceptance or metadata | Project schema, validation rules and semantic plan |
+| Incorrect nested access, cast or target type | Connection dialect and supported type matrix |
+| One publisher loses a dependency or runs the wrong branch | Executor graph, rendered SQL and hooks |
+| Only the consumer's paths, CI or schedule differ | Host adapter or orchestrator |
 
-## Handoff and stop conditions
+Use [contract authoring](../authoring-das-contracts/SKILL.md) when a declaration
+already expresses the request. Avoid branching on an ingestion tool or a customer
+name. Keep a reusable layout or projection rule in one place. Keep provider
+acquisition and cross-source business rules in their owning layers.
 
-Deliver ownership/donor decision, fixture/rule ledger, coverage matrix with gaps,
-failure-first evidence, classified generated diff and structural/semantic results.
-State repair status separately from validation status: a working example is
-INCOMPLETE when required regression tests or routed structural checks are missing.
-Name each missing check and next action; mark unperformed checks NOT_RUN. Do not
-claim missing-value preservation from an untested path or an exception. Without a
-tracked baseline, include untracked files and before/after manifests rather than
-claiming an empty Git diff proves no changes.
-Record untested paths explicitly. Stop if the fix requires provider-specific
-business interpretation, unsupported source physics or unreviewed semantic
-changes. Narrow the patch instead of refactoring adjacent scheduled-for-deletion
-code. New incremental support also needs the separately approved cursor and
-target-pruning evidence; a timestamp column alone is not that approval.
+## Implement and test
+
+1. Save a clean output inventory and failing case. Identify expected changes,
+   invariant models and consumers. Preserve unrelated work and handwritten files.
+2. Extend the smallest owning mechanism. Propagate a new capability through
+   the schema, semantic checks, plan, authoring template and CLI paths it affects.
+   Keep invalid combinations explicit. Add acceptance and rejection tests with
+   the relevant diagnostic and version boundary.
+3. Test the changed behavior on supported connection and executor pairs. Where
+   dbt and Dataform share an engine, compare compiled projections, names,
+   dependencies, initial and incremental statements and effective checks.
+   Exercise nesting, key ties, missing values, deletion and replay as relevant.
+   Inspect hooks and native materialization behavior in addition to query text.
+4. Run the compiler regression suite and [structural checks](../validating-das-structure/SKILL.md).
+   Review all changes to managed files and regenerate only intended outputs.
+   Qualify changed SQL with [data validation](../validating-das-data/SKILL.md)
+   within authorized scope. Report offline-only coverage separately.
+5. For a pinned consumer, test the reviewed upstream revision in the host and
+   regenerate there. Record the exact pin, generated differences and any
+   outstanding deployment or rebuild step.

@@ -22,10 +22,33 @@ layout. Preserve many-to-one and one-to-many metadata joins where present and
 report unresolved lineage. Keep sensitive payloads and procedure text out of git;
 use bounded aggregates/redacted evidence under the project's read policy.
 
+## Daana CLI 1.0.0-rc.8 lineage
+
+For a base observation, follow `inst_key` to `batch_history.procinst_key`.
+Record the `proc_key`, workflow and window. In split-SQL catalogs join
+`batch_history_sql` on both `proc_key` and `procinst_key` for `executed_sql`.
+Older inline catalogs keep it in `batch_history`. Check the deployed layout.
+
+Within one metadata schema, workflows share a pipeline's data and progress
+by `proc_key`. Workflow ID identifies the invocation. Use the latest completed
+run across those workflows for the watermark, even if its end is earlier than
+a previous end. A skipped run leaves the watermark unchanged.
+
+Base `row_st` uses Y for active and N for an end. Run history uses R for
+running, C for completed, F for failed, S for skipped and X for removed.
+X is audit-only. In event catalogs, logical history prioritizes unknown codes,
+then X, then C/F/S, then R, breaking ties by newest event. Inspect physical
+`batch_history_event` for unknown codes or C/F/S events after X. History
+and data writes are separate. A failed or missing end can coexist with loaded
+data, and repeated events or SQL records can inflate a join. Reconcile
+instance multiplicities and actual target rows before drawing conclusions.
+
 ## Clocks and multiplicity
 
 Effective time concerns business validity; version/knowledge time concerns when a
-fact became known to this system. Establish actual column semantics and retained
+fact became known to this system. In rc.8, compare `eff_tmstp`, then
+`precedence_tmstp` (source send time), then `ver_tmstp` (processing time).
+Establish actual column semantics and retained
 history. A first-seen stamp is not automatically business creation. Equal values
 at two times may be legitimate history, while identical effective/value tuples
 from two run instances may be replay/lineage duplication. Serving compaction can
