@@ -1,12 +1,16 @@
 ---
 name: developing-landing-adapters
-description: Use when implementing or changing a dlt landing adapter, provider acquisition boundary, observation envelope, or landing regression tests.
+description: Develop a dlt ingestion adapter and its landing schema or regression checks for a project that uses dlt.
 ---
 
 # Developing landing adapters
 
 First read the [project binding procedure](../../shared/references/project-bindings.md); use the task
 repository's context, even when this skill is installed elsewhere.
+
+Apply this procedure only to a dlt step identified in **Ingestion bindings**.
+For other producers, follow the client's procedure for that source. For rows
+already in landing, use the project's DAS workflow to build staging.
 
 Read **Ingestion bindings** in project context,
 the active component instructions, provider parser/README and official provider

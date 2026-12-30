@@ -29,7 +29,9 @@ opaque-key interpretation or serving policy is a universal engine contract.
    workflow identity, completion status, input window and captured procedure SQL
    where available. Record every branch of the implicated lineage, not just the
    suspicious one. A missing join is a finding, not a guessed identifier.
-4. Compare the canonical lineage with the alternatives. Test whether an unexpected
+4. Compare the canonical lineage with the alternatives. For rc.8, trace prior
+   completions by procedure across workflows in the same metadata schema.
+   Test whether an unexpected
    epoch window overlaps already processed observations; correlate the duplicate
    population, instance/version stamps and procedure predicates. Multiple workflow
    IDs alone do not prove a fork. A supplied export can support a diagnosis, but

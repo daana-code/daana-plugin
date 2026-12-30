@@ -15,8 +15,7 @@ is not authority for another run.
 
 1. Identify the approved spec and question, affected objects/dependencies,
    outer/inner executable identity, config, invocation principal, connection,
-   namespace and selected catalog/install mode. From the 1.0 release candidate,
-   Daana CLI is one executable, `daana`, with its engine built in; record
+   namespace and selected catalog/install mode. Record
    `daana --version` and the executable's SHA-256. Check support against current
    evidence, not a local source checkout's promise. Missing or parked inputs
    block the affected operation, not independent authoring.
@@ -27,7 +26,9 @@ is not authority for another run.
    because it is called compile or delegates to an inner executable.
 3. Derive exact command and scope from the selected artifact's help and task
    bindings. Confirm effects, including metadata writes and replace/create
-   behavior. Do not assume `--dry-run` is safe, a reset is a prerequisite fix,
+   behavior. For rc.8, preserve prior documents for recovery and expect
+   possible divergence between visible objects and ledger after a failed
+   output check. Do not assume `--dry-run` is safe, a reset is a prerequisite fix,
    or a retry is automatically idempotent.
 4. Prepare an inspectable packet: artifact/spec/plan identities, exact invocation,
    resolved principal/connection/targets, baseline and preservation evidence,

@@ -32,7 +32,8 @@ excluded from the selected workflow. An unavailable input cannot support a ready
 or executable verdict; partial mappings remain explicitly incomplete.
 
 For each table record key/row grain, strategy, acquisition boundary, entity and
-attribute effective times, filters, NULL meaning and relationship target type.
+attribute effective times, precedence, filters, row status, NULL meaning and
+relationship target type.
 
 ## Procedure
 
@@ -56,10 +57,12 @@ the model. Report proposed YAML separately from generated/executed evidence.
 3. Write `entity_effective_timestamp_expression` and, where the model enables it,
    `attribute_effective_timestamp_expression`. Supply `batch_expression` only for
    the strategy and proven boundary that actually use it. Verify units/types.
+   Apply the reference's precedence and row-status rules to each pipeline,
+   including atomic groups and relationship-only sources.
 4. Evaluate each changed expression on supplied representative rows or authorized
    source queries; record values, exclusions and NULL cases. Distinguish table
-   `where` from attribute `where`; inspect their combined generated placement where
-   artifacts are available, otherwise record that omission. Classify source absence,
+   `where` from attribute and relationship overrides. Verify the effective
+   predicate in generated SQL or record that omission. Classify source absence,
    explicit clearing, cast-loss and deletion
    per attribute. Use the **DAB evidence qualifications and refresh scope** in project context
    before claiming how NULLs become stored history or relationship changes.
@@ -70,11 +73,9 @@ the model. Report proposed YAML separately from generated/executed evidence.
    generated scalar context or edit generated staging to make it work.
 6. Run the bound offline `check model`, `check mapping --skip-schema-validation`
    and `check workflow` without `--source`. Connected checks are separate.
-   Inspect output, not only validation: type-mismatched relationship targets,
-   analytic targets in WHERE, unknown ignored fields and table-level relationship
-   stanzas can evade static checks on affected compilers. Inspect the bound
-   compiler's evidence for each; do not convert a source-level caution into an
-   executed proof. Use its supported relationship location.
+   Inspect generated output for type-mismatched targets, analytic expressions
+   in WHERE and missing relationship pipelines. Record which checks the selected
+   compiler enforces and which still require execution evidence.
    Save and inspect stdout and stderr, including warnings, as well as exit codes.
    If workflow validation needs a candidate selector, keep it beside the draft
    and clearly unselected. No candidate check authorizes deploy or execute.

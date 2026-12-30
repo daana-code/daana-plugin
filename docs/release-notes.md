@@ -1,5 +1,25 @@
 # Release notes
 
+## 0.1.3
+
+- DAB and DAR workflows reflect Daana CLI 1.0.0-rc.8 help and documentation.
+  DAB authoring covers precedence, row status, relationship cardinality and
+  filter overrides. Operations distinguish ordinary selection from destructive
+  refresh and explain identifier dependencies, preview output and shared
+  pipeline history. DAR guidance covers local and connected catalogs,
+  relationship direction, output checks and partial apply failures.
+- The DAS workflows cover format 0.4 contracts and the DAS CLI with dbt or
+  Dataform. The ingestion router identifies the source producer before
+  routing dlt-specific work.
+- On 2026-12-30, Claude Code and Codex installed a 0.1.3 candidate from the
+  local archive on macOS arm64 with isolated client homes. Both caches matched
+  all 94 files in the tested archive, including 21 skill entrypoints and six
+  canonical roles. The tested archive had SHA-256
+  `867c686e4eb7ab6105de4086d55978ccea319a8b79ddeda82228524c65d6fc05`.
+  The release updates only the listing description and these notes since
+  that trial. Skill selection, model-session task completion and warehouse
+  execution remain unverified for 0.1.3.
+
 ## 0.1.2
 
 - Dependency wording distinguishes the project generator and Dataform used by
@@ -62,9 +82,9 @@ does not establish an approved OpenAI or Anthropic listing.
 
 ## Compatibility and evidence scope
 
-Daana CLI is an external prerequisite for DAB and DAR execution; DAS uses the
-project's generator and Dataform. Bind actual tools and supported commands per
-project; plugin installation neither installs nor upgrades them.
+Daana CLI is an external prerequisite for DAB and DAR execution. DAS uses the
+project's DAS CLI with dbt or Dataform. Bind tools and supported commands per
+project. Plugin installation leaves those tools to the project.
 Prior bookstore trials used Daana CLI 0.7.3 with Focal CLI 0.7.1 and exercised
 local DAB authoring and validation. They did not test warehouse deployment.
 Their recorded failures remain evidence for the corrections above, not retroactive
@@ -87,7 +107,7 @@ project after reading the router and workflow; the same request without the
 skill name used no Daana skill. See the
 [installation records](plugin-install-verification.md).
 
-**DAR execution remains experimental and untested in those trials.** It needs a
+**DAR execution was untested in those trials.** It needs a
 DAR-capable Daana artifact. The presence of DAR skills does not establish that the
 installed binary supports them or that generation, apply or reconciliation passed.
 

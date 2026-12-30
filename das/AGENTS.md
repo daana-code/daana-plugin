@@ -6,11 +6,15 @@ These instructions apply to `das/`.
 
 Read **DAS authoring bindings**, **DAS code and coverage map**, and mandatory
 **Operational restrictions** via the root router's Project context binding.
-Contracts are authoritative; the bound generated roots are never hand-edited.
+Contracts are authoritative and the bound generated roots are never hand-edited.
 Use the bound template, regenerate explicitly, classify the complete diff and
 record intentional reference divergence in the bound ledger.
 
-Provider is source-system identity. `source_shape` is physical projection.
+For format 0.4 the contract defines the logical source, grain, typed projection
+and desired models. Resolve the physical `landing_format`, connection,
+`execution.executor` and inherited profile through the project configuration.
+Check the installed compiler's capabilities for the selected route. Projects
+bind their own ingestion tools, contract paths and deployment mechanisms.
 Reusable mechanics dispatch by physical shape; provider and company business
 rules do not belong in generator code.
 
@@ -41,11 +45,11 @@ keys, duplicates, canonical metadata, event ordering and latest winners. An
 unexplained source-present/staging-NULL row stops acceptance; it is not permission
 for a fallback or nullable declaration.
 
-## Dataform execution boundary
+## dbt and Dataform execution boundary
 
 Before operation preparation, resolve mandatory project restrictions, exact
 approval authority and current execution regime from context. A warehouse write
-requires reviewed exact targets/actions from the operation-time compiled graph,
+requires reviewed exact targets and selectors from the operation-time plan,
 verified client credentials/principal, expected materialization/output and dry-run
 cost where available, plus fresh authorization. Do not broaden via tags,
 `--include-deps`, missing selectors or `--full-refresh` unless that expansion is

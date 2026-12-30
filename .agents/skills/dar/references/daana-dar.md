@@ -17,9 +17,12 @@ donor's draft schema. Recheck when the executable, schema, backend or layout cha
 Bind the input, DAB model, workspace, output location, dialect and route:
 `dar apply` creates outputs on a deployed DAB; `dar generate` writes SQLX that
 the project's Dataform executes. Check how the selected command finds its
-model: ancestor search does not resolve a sibling model merely because the repo
-contains one. A supported co-located fixture proves that layout only. Do not
-create a second editable model, relocate DAB or patch the compiler inside an
+model. In Daana CLI 1.0.0-rc.8, manual commands look for `model.yaml` beside
+the documents or in an ancestor directory, or use the nearest `daana.yaml`'s
+workflow model. For `dar check`, `dar lint` and `dar generate`, explicit
+`--project FILE` selects `domains.dar.spec` and the workflow's model. Use it
+in place of the positional input. A project profile selects no catalog mode.
+Do not create a second editable model, relocate DAB or patch the compiler inside an
 authoring task to hide a binding gap.
 
 Read the complete emitted plan: workspace targets and flags are intentions,
@@ -37,24 +40,20 @@ another client's global config. A scratch `{}` config can be sufficient for
 offline work only where that behavior has been verified.
 
 ```bash
-"$DAR_BIN" --config "$DAR_CONFIG" --no-tui dar check "$DAR_INPUT" --format json
-"$DAR_BIN" --config "$DAR_CONFIG" --no-tui dar lint "$DAR_INPUT" --format json
-"$DAR_BIN" --config "$DAR_CONFIG" --no-tui dar apply "$DAR_INPUT" --dry-run --dialect "$DAR_DIALECT" --format json
+"$DAR_BIN" --config "$DAR_CONFIG" --no-tui dar check "$DAR_INPUT" --output json
+"$DAR_BIN" --config "$DAR_CONFIG" --no-tui dar lint "$DAR_INPUT" --output json
+"$DAR_BIN" --config "$DAR_CONFIG" --no-tui dar apply "$DAR_INPUT" --dry-run --dialect "$DAR_DIALECT" --output json
 ```
 
 For a Dataform target, the offline route writes SQLX from the local model:
 
 ```bash
-"$DAR_BIN" --config "$DAR_CONFIG" --no-tui dar generate "$DAR_INPUT" --preview --out "$DAR_OUT" --format json
+"$DAR_BIN" --config "$DAR_CONFIG" --no-tui dar generate "$DAR_INPUT" --preview --out "$DAR_OUT" --output json
 ```
 
-Bind the dialect explicitly: without a connection profile, `dar apply` falls
-back to a default dialect (postgres in the 1.0 release candidate), which can
-refuse declarations the target supports, such as output checks, which run only
-on DuckDB. `dar generate` refuses output checks; that refusal is a capability
-limit, not a defect in the declaration. Older evidence may name `dar compile`;
-in the 1.0 release candidate it is hidden and outside the public command set,
-so use the commands above.
+Bind the dialect explicitly. Output checks run only on DuckDB with
+`dar apply`. `dar generate` refuses them. In rc.8, read the report or plan
+under `data` and errors under `error.message` in the JSON envelope.
 
 Capture stdout, stderr, exit and invocation; run each once per
 candidate/configuration, then inspect the saved plan and all emitted files.
@@ -63,8 +62,11 @@ containing stale generated objects.
 If the output set changes, prove file ownership and non-reproduction before
 proposing removal under the project's deletion authority; do not delete by glob.
 
-`check` checks shape/graph; `lint` adds public-description checks; offline
-`dar apply --dry-run` compiles against the local model and prints the plan as
+`check` validates schema, graph, model references and buildability. A manual
+check without a usable model can skip comparison with warning DAR013. Include
+the full directory for cross-document dependencies. `lint` checks schema and
+public descriptions. Offline `dar apply --dry-run` compiles against the local
+model and prints the plan as
 JSON without connecting; `dar generate --preview` writes SQLX from the local
 model. They do not validate live DAB column existence, actual values, approved
 definitions or materialized grain.
@@ -73,10 +75,11 @@ assertions were emitted or executed. Likewise description presence is not meanin
 
 ## Connected catalog and warehouse analysis
 
-Keep these separate from the credential-free lane. On the inspected command
-family, an explicitly supplied connection flag selects connected compilation;
-even an empty flag can change the path. Do not add flags as decorative defaults.
-Inspect the exact selected command's effects, including inner CLI/catalog access.
+For rc.8 `dar generate`, select one catalog mode. `--preview` uses the authored
+model. `--resolved-manifest FILE` checks captured type keys against the local
+model offline, without proving live parity. `--connection NAME` reads the
+deployed a0 ledger. `--dry-run` suppresses file writes but still resolves the
+chosen catalog. Generation overwrites matching files and leaves stale ones.
 
 Connected compilation obtains the warehouse catalog through the configured
 client. It needs scoped identity/access and does not itself prove values or
@@ -91,9 +94,14 @@ under a read-only authorization.
 
 ## Operation boundary
 
-`dar apply` is a warehouse mutation: metadata persistence plus published-object
-creation. Confirm the selected install/catalog mode and connection. An outer
-CLI delegating the connection to an inner executable does not make it read-only.
+For rc.8, `dar apply --connection NAME` requires a deployed a0-enabled DAB
+and its DAR schema. Review each complete anchor revision and include linked
+`via` documents and lifecycle rollup children together. The local dry-run
+cannot test live revision compatibility. Apply creates or replaces outputs
+before checking them and recording the revision. An error-level output check
+can leave new objects visible with the prior ledger revision still active.
+Inspect both before planning recovery. A check passes only on TRUE, including
+for empty populations. Checks run at apply time, so verify later loads separately.
 
 Do not infer safety from `--dry-run`. Inspect and qualify the exact command,
 artifact and flags; evidence about a different command's dry-run behavior is
@@ -107,6 +115,12 @@ mutation. Reinstall, reset, refresh, retry and recovery are not implicit side
 tasks; their scope and approval must be explicit.
 
 ## Temporal and capability inspection
+
+For rc.8, `changes: never` reads the latest link for dated facts. A forward
+walk requires `MANY_TO_ONE` or `ONE_TO_ONE` for this policy. A backward walk
+requires `ONE_TO_MANY` or `ONE_TO_ONE`. Verify tracked links at fact time,
+including departures from sets, missing keys and ties. Test each `via` hop
+against its owning document.
 
 Inspect emitted partition/order expressions, tie behavior and interval endpoints.
 An inclusive SCD2 end computed as next-start minus one microsecond differs from

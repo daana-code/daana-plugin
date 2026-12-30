@@ -26,7 +26,7 @@ project binding and removal.
 
 ## About this package
 
-DAS skills use the project's own generator and Dataform; Daana CLI is needed
+DAS skills use the DAS CLI with dbt or Dataform. Daana CLI is needed
 for DAB and DAR execution. Each layer uses explicit project-local bindings.
 No credentials, CLI executable, hooks or MCP servers are bundled.
 

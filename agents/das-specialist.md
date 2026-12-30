@@ -1,6 +1,6 @@
 ---
 name: das-specialist
-description: DAS specialist for contracts, source-shape projection, generator behavior, SQLX, Dataform graph correctness, and mapping proof.
+description: DAS specialist for DAS 0.4 contracts, landing layouts, CLI plans, dbt and Dataform execution, and mapping proof.
 ---
 
 <!-- Generated binding; canonical role remains authoritative. -->

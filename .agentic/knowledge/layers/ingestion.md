@@ -3,7 +3,7 @@
 Ingestion preserves source observations without interpreting them:
 
 ```text
-source / managed transfer -> acquisition adapter -> source-faithful landing
+source -> client-managed acquisition or native delivery -> landing
 ```
 
 Provider adapters own resource requests, windows, pagination/partition traversal,
@@ -17,9 +17,11 @@ A custom envelope, append policy or JSON normalization choice is an implementati
 contract, not a universal property of dlt.
 
 Local schema/tests do not authorize provider reads, warehouse reads, recovery or
-landing writes. Durable state is part of recoverability: inspect pending extracted,
-normalized and abort-marked packages before fresh acquisition. A persisted
-package retry and a new source read have different identity and authorization.
+landing writes. Resolve each producer's own completion and recovery evidence.
+For dlt, inspect extracted, normalized and abort-marked packages before fresh
+acquisition. For managed exports or streams, use their documented delivery
+records and replay boundaries. A retry and a fresh acquisition can have
+different identities and authorization.
 
 ## Implementation lookup
 

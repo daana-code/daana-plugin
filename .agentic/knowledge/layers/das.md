@@ -1,13 +1,13 @@
 # DAS knowledge map
 
 DAS turns source-faithful landing evidence into typed, source-oriented relations.
-Contracts declare source identity, physical shape, target schema, keys, event-time
-semantics and materialization. The generator applies generic physical projection
-and history mechanics; committed generated output is reviewed, never hand-edited.
+Format 0.4 contracts declare source identity, grain, target schema, keys, event
+time and model intent. The project supplies physical layouts and shared policies.
+The DAS CLI resolves these inputs, selects the connection dialect and generates
+models for the configured executor. Review generated output at its source.
 
 ```text
-landing -> contract -> generator -> source declaration
-                              `--> historized/latest staging
+landing + contract + configuration -> DAS CLI -> dbt or Dataform -> staging
 staging -> justified handwritten preparation -> post-staging
 ```
 

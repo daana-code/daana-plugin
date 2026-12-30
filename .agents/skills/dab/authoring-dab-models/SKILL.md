@@ -33,7 +33,7 @@ key, time basis, coverage and gaps. A file in the graph is not proof of an activ
 approved input. Preserve meaning when evidence is missing.
 
 Write decisions before YAML: entity grain/identity; attributes and definitions;
-relationships with N:1 cardinality at an effective instant; event, acquisition
+relationship direction and cardinality at an effective instant; event, acquisition
 or reporting-day time; deletion/clearing semantics. Identity policy, redefinition
 and a changed analytical grain belong to the model owner, not an inferred mapping.
 
@@ -46,9 +46,9 @@ and a changed analytical grain belong to the model owner, not an inferred mappin
    history timed independently of entity time? Check the
    **DAB offline commands and DMDL fields** binding for selected capabilities;
    the package reference explains companion timestamps and checker requirements.
-   Do not copy a
-   neighbor's false value or a donor's blanket true policy. For `group`, check
-   at-most-one-member-per-storage-type and author time on the parent, not children.
+   Decide `precedence_timestamp` separately for same-time corrections. For
+   `group`, check at-most-one-member-per-storage-type and author time on
+   the parent. Use the reference's cardinality rules for two-way relationships.
 3. Record `allow_multiple_identifiers` as a mapping-group decision if needed;
    it is not a model-field or compound-key shortcut. Require the approved policy
    for collisions, historical ordering and reversibility before linking identities.

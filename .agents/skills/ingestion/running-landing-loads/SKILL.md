@@ -1,12 +1,16 @@
 ---
 name: running-landing-loads
-description: Use when preparing, running, or recovering a dlt landing load, historical backfill, or persisted pending load package.
+description: Prepare, run or recover a dlt acquisition into landing, including pending packages and dlt source backfills.
 ---
 
 # Running landing loads
 
 First read the [project binding procedure](../../shared/references/project-bindings.md); use the task
 repository's context, even when this skill is installed elsewhere.
+
+Apply this procedure only to a dlt step identified in **Ingestion bindings**.
+For other producers, follow the client's procedure for that source. For rows
+already in landing, use the project's DAS workflow to build staging.
 
 Read **Coordinates and identity**, **Operational restrictions**, and
 **Ingestion bindings** in project context, then the selected provider's current

@@ -41,6 +41,12 @@ project's defaults. Context indexes configuration; it does not replace it.
 
 ## Task routing
 
+Resolve the producer for each source in **Ingestion bindings** first. The two
+dlt skills below apply only to dlt steps. For a managed export, CDC stream or
+custom adapter, use its project-specific acquisition and recovery instructions.
+When the data is already in landing and the task is a staging backfill, use
+the DAS execution route. One project may use all of these paths.
+
 Before answering or acting on an intent that matches a shipped skill row, read
 that linked `SKILL.md` completely and explicitly state that you are using it.
 Do not rely on the skill name or summary alone.
@@ -56,13 +62,13 @@ the reference directory. Project context still comes from this task repository.
 | Inspect or query a warehouse in any layer | [querying-warehouse](.agents/skills/shared/querying-warehouse/SKILL.md) |
 | Answer a business question from approved reporting outputs | [answering-analytics-questions](.agents/skills/shared/answering-analytics-questions/SKILL.md) |
 | Locate a failed pipeline's cause or reconcile a cross-layer discrepancy | [diagnosing-data-pipelines](.agents/skills/shared/diagnosing-data-pipelines/SKILL.md) |
-| Add/change source acquisition or a landing adapter | [developing-landing-adapters](.agents/skills/ingestion/developing-landing-adapters/SKILL.md) |
-| Backfill, load or recover pending landing packages | [running-landing-loads](.agents/skills/ingestion/running-landing-loads/SKILL.md) |
-| Author or amend a DAS contract | [authoring-das-contracts](.agents/skills/das/authoring-das-contracts/SKILL.md) |
+| Develop a dlt acquisition or landing adapter | [developing-landing-adapters](.agents/skills/ingestion/developing-landing-adapters/SKILL.md) |
+| Load or recover dlt landing packages | [running-landing-loads](.agents/skills/ingestion/running-landing-loads/SKILL.md) |
+| Discover, scaffold or amend a DAS contract or landing layout | [authoring-das-contracts](.agents/skills/das/authoring-das-contracts/SKILL.md) |
 | Change DAS generation or validator vocabulary | [modifying-das-generator](.agents/skills/das/modifying-das-generator/SKILL.md) |
 | Validate DAS locally or analyze compiled SQL | [validating-das-structure](.agents/skills/das/validating-das-structure/SKILL.md) |
 | Prove DAS mapping, NULL-loss, keys or deployed parity | [validating-das-data](.agents/skills/das/validating-das-data/SKILL.md) |
-| Prepare/run/retry a Dataform action | [running-dataform-actions](.agents/skills/das/running-dataform-actions/SKILL.md) |
+| Plan, run, replay or refresh DAS with dbt or Dataform | [running-das-actions](.agents/skills/das/running-das-actions/SKILL.md) |
 | Author a DAB concept, or draft a candidate from typed sources or legacy dbt/Dataform code | [authoring-dab-models](.agents/skills/dab/authoring-dab-models/SKILL.md) |
 | Bind reviewed DAB meaning or a labelled source-led candidate to source evidence | [authoring-dab-mappings](.agents/skills/dab/authoring-dab-mappings/SKILL.md) |
 | Prepare/run/reconcile a Daana DAB operation | [running-dab-operations](.agents/skills/dab/running-dab-operations/SKILL.md) |
@@ -143,7 +149,7 @@ connected check. A missing cloud identity does not prevent these local lanes.
    an explicit merge instruction.
 3. Every warehouse write needs fresh authorization for the exact operation:
    landing names the provider, resource, window or pending package IDs;
-   Dataform names the target and exact action selectors; Daana names the
+   DAS names the target, executor, exact selectors and applicable window. Daana names the
    workflow, connection/namespace, affected entities and exact command. Prior
    proof or authorization never authorizes a rerun.
 4. Before external access, read **Client identity** under **Operational

@@ -9,7 +9,8 @@ First read the [project binding procedure](../../shared/references/project-bindi
 repository's context, even when this skill is installed elsewhere.
 
 Read **DAS authoring bindings** in project context
-and use [querying-warehouse](../../shared/querying-warehouse/SKILL.md) for any cloud
+and inspect resolved 0.4 policies, source layout and compiled executor SQL.
+Use [querying-warehouse](../../shared/querying-warehouse/SKILL.md) for any cloud
 inspection. Start with the changed mechanism and a prediction, not a blanket
 column scan. Local synthetic evidence remains useful when live reads are unavailable.
 
@@ -46,6 +47,23 @@ comparison; do not label a racing count comparison exact parity.
   `__NULL__` warrants investigation of null partition values; `__UNPARTITIONED__`
   can mean out-of-range values or streaming storage. Neither alone proves the
   spec is absent. Inspect object metadata and representative predicates.
+
+## Match the input and materialization
+
+- For native event layouts check integer clock units, repeated record order,
+  parameter lookup cardinality and routing. A day, content digest and occurrence
+  ordinal can distinguish exported copies without establishing a business key.
+- For an incremental change compare a seed plus bounded arrivals to a rebuild
+  at the same end. Replay the interval and measure changes. Check late arrivals,
+  winning deletes and any rows carried from aligned history. Distinguish a
+  stable-day replay from a live correction or an empty replacement shard.
+- For an overlapping scan and CDC, check the inclusive boundary, effective
+  ordering and key coverage separately. State agreement at the cutoff cannot
+  prove every intermediate event arrived.
+- A view-definition change can reuse prior parity evidence if the exact inputs
+  and logic it covers are stated. Verify the deployed definitions and schema.
+  State which current rows have yet to be compared. Keep recurring quality
+  scans separate from the load unless the project requires them.
 
 ## Interpret, then hand off
 
