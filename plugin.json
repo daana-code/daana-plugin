@@ -14,7 +14,7 @@
       "interface": {
         "displayName": "Daana",
         "shortDescription": "Model, build and verify data",
-        "longDescription": "21 workflows across interviewing, ingestion, DAS, DAB and DAR. DAS uses project generators and Dataform; DAB and DAR execution require Daana CLI. Explicit project bindings are required; installation grants no warehouse authority.",
+        "longDescription": "21 workflows across interviewing, ingestion, DAS, DAB and DAR. DAS uses the DAS CLI with dbt or Dataform. DAB and DAR execution require Daana CLI. Explicit project bindings are required. Installation grants no warehouse authority.",
         "developerName": "Daana",
         "websiteURL": "https://github.com/daana-code/daana-plugin",
         "supportURL": "https://github.com/daana-code/daana-plugin/issues",
