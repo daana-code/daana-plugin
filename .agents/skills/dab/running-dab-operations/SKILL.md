@@ -34,11 +34,18 @@ schema. Use the full `daana install` route for a new stack that needs DAR.
 
 Read `daana execute --help` for the bound artifact. Rc.8 `execute --dry-run`
 reads warehouse history, including anomaly checks, and previews without
-warehouse writes. Use `--output text` for the preview because JSON omits the
-execute plan. Use the exact authorized read scope and inspect the plan's
-selected and required pipelines, tables and any displayed reload window.
-An ordinary preview stops before watermark resolution or stale-run recovery.
-Verify actual windows separately.
+warehouse writes. JSON omits the execute plan. For `--no-tui --output text`,
+capture stdout, stderr and the exit status separately. In observed rc.8 runs,
+stdout showed only the workflow ID and numeric ID. Stderr contained the plan,
+including the `Selected: PROC_*` entries. Inspect both streams under the exact
+authorized read scope.
+
+Compare the displayed plan with the explicit workflow, selectors, deployed
+catalog and generated SQL. Account for selected pipelines, required identifier
+dependencies, affected tables and any displayed reload window. If the scope
+remains unclear, record the gap and stop before execution. An ordinary preview
+stops before watermark resolution or stale-run recovery. Verify actual windows
+separately.
 
 - **Ordinary execute** resumes each selected pipeline and required identifier
   pipeline (IDFR) at its own watermark. IDFR runs first and can write even

@@ -92,6 +92,14 @@ object with `status`, `command`, `data` and `error`. Read reports under
 `data` and failure details under `error.message`. Capture stderr and exit
 status separately. Inspect warnings and protect the configured audit log.
 
+In rc.8, `check workflow` can report `data.details.mapping_count` as zero
+even when `mappings_valid` is true and `entity_coverage` marks every entity
+mapped. Inspect the explicit workflow's mapping list, check the selected
+files with `check mapping --skip-schema-validation` against the same model,
+and compare the checked files and entity coverage with the intended scope.
+Resolve discrepancies before relying on coverage. For deployment and execution
+evidence, reconcile the authorized catalog and pipeline receipts separately.
+
 Rc.8 rejects unknown or misplaced keys, repeated identities and multiple YAML
 documents. Check the actual generated SQL for target identifier types, scalar
 expression placement and relationship coverage. Older compiler behavior needs
