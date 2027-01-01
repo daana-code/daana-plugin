@@ -1,5 +1,18 @@
 # Release notes
 
+## 0.1.4
+
+- For Daana CLI 1.0.0-rc.8, the DAB operations workflow explains how to
+  capture a dry-run plan from stderr and reconcile its pipelines, dependencies
+  and tables with the authorized scope. The authoring guide explains how to
+  check the selected mapping files and entity coverage when `check workflow`
+  reports a zero mapping count.
+- The analytics workflow now covers interactive dashboards. It explains how
+  to count distinct people across overlapping groups, preserve the lookback
+  for the first visible point and distinguish an empty intersection from missing
+  data. DAR verification adds checks for filter order, reset, historical
+  dates and the values displayed in the rendered report.
+
 ## 0.1.3
 
 - DAB and DAR workflows reflect Daana CLI 1.0.0-rc.8 help and documentation.

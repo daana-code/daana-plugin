@@ -201,6 +201,21 @@ result is a small model/mapping diff, its local validation and a clear next step
 This entry point does not claim that the current required reading chain has been
 shortened or that model-session discovery was tested by the installation checks.
 
+## Check an interactive dashboard
+
+Use `answering-analytics-questions` with an approved reporting output and a
+period with complete data. Ask `verifying-dar-output` to check the rendered
+dashboard against the expected counts. For example, suppose one visitor used
+both web and mobile and another used only web. The second visitor was the
+only one who returned. The total is two distinct visitors. Selecting mobile
+should show one.
+
+Add a returning-visitor filter. Both filters should stay selected and the
+count should be zero. Apply the filters in reverse order and check the same
+result. Clear the returning-visitor filter to recover one, then reset all
+filters to recover two. If the period has missing data, check that the
+dashboard identifies the gap.
+
 ## Minimal local project starter
 
 Ask the agent:
@@ -284,9 +299,12 @@ Plugin loading does not prove sandbox or production isolation.
 
 ## Updates and removal
 
-Review the new version, update the marketplace, update/reinstall the plugin using
-the installed client's help, and start a fresh session. Re-run one useful local
-task against actual project bindings before trusting the update operationally.
+Review the new version and update the marketplace. If you pinned a release,
+select the new tag using the [pin instructions](#pin-a-release). For a local
+archive, verify the checksums and add the new extracted directory as described
+in [local installation](#local-installation). Update or reinstall the plugin
+using the installed client's help and start a fresh session. Re-run one useful
+local task against actual project bindings before trusting the update operationally.
 For a rollback, install a retained reviewed version/catalog revision, not an edited
 cache. Generated entrypoints are rebuilt upstream, never patched in client caches.
 

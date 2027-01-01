@@ -60,7 +60,7 @@ the reference directory. Project context still comes from this task repository.
 |---|---|
 | Interview a business owner, clarify an analytics question, or facilitate an Agile Analytics loop | [facilitating-agile-analytics](.agents/skills/shared/facilitating-agile-analytics/SKILL.md) |
 | Inspect or query a warehouse in any layer | [querying-warehouse](.agents/skills/shared/querying-warehouse/SKILL.md) |
-| Answer a business question from approved reporting outputs | [answering-analytics-questions](.agents/skills/shared/answering-analytics-questions/SKILL.md) |
+| Answer a business question or build an interactive dashboard from approved reporting outputs | [answering-analytics-questions](.agents/skills/shared/answering-analytics-questions/SKILL.md) |
 | Locate a failed pipeline's cause or reconcile a cross-layer discrepancy | [diagnosing-data-pipelines](.agents/skills/shared/diagnosing-data-pipelines/SKILL.md) |
 | Develop a dlt acquisition or landing adapter | [developing-landing-adapters](.agents/skills/ingestion/developing-landing-adapters/SKILL.md) |
 | Load or recover dlt landing packages | [running-landing-loads](.agents/skills/ingestion/running-landing-loads/SKILL.md) |
