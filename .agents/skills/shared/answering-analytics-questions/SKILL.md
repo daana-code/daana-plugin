@@ -1,6 +1,6 @@
 ---
 name: answering-analytics-questions
-description: Use when answering a business analytics question from approved reporting outputs, including totals, slices, distinct counts, or effective-time and knowledge-time comparisons, without changing the model.
+description: Answer a business question or build an interactive dashboard from approved reporting outputs. Covers trends, filters, distinct counts and effective-time or knowledge-time comparisons.
 ---
 
 # Answer from the approved analytical surface
@@ -48,6 +48,29 @@ For a museum's insured-value question, a retrospective valuation and a value
 known before a later correction are different answers. If only current values
 survive, answer the supported part and name the historical gap; do not reconstruct
 it from a latest snapshot or silently change the question.
+
+## Interactive reports
+
+Use the project's reporting and presentation bindings. Start with the decision
+and its approved measures. For a changing measure, show a time series and
+name both comparison dates. Keep the lookback for the first visible point
+even when it begins before the display range. Label a current inventory with
+its publication date. Moving the range cannot reconstruct older inventory.
+
+Offer dimensions at their supported time and grain. Compute each requested
+intersection from sufficient evidence. A person using two channels belongs
+to both groups and counts once overall. Precomputed channel totals cannot
+answer the distinct union or a new cross-filter. Calculate it at the correct
+grain or explain why the control is unavailable.
+
+Keep selection and coverage visible. An empty intersection within complete
+coverage can mean zero for counts. Distinguish that from a missing period,
+an unsupported combination, an unknown dimension and an undefined ratio.
+Never silently widen the population. Label any context that stays global.
+
+Check the [rendered result](../../dar/verifying-dar-output/SKILL.md) before
+delivery. For a portable report inspect the data embedded in the file,
+including hidden fields, against the permitted disclosure scope.
 
 ## Completion
 

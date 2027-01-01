@@ -41,6 +41,23 @@ independent local arithmetic or review of supplied evidence.
    limitation. Do not smooth it over by backdating, picking winners, allocating
    measures or weakening constraints without the appropriate decision.
 
+## When the answer is interactive
+
+Verify the rendered result as well as the query. Use one identity that spans
+groups, one populated intersection and one empty intersection inside a known
+complete period. Apply filters in both orders, switch the empty selection back
+to a populated value and reset. Check the visible selections, totals, chart
+points and comparisons against the predicted populations. Where supported,
+try a historical end date and a range shorter than the metric's lookback.
+Verify that unavailable evidence stays distinguishable from a measured zero.
+
+For example, one visitor used two channels and another used just the first.
+The unique audience is two even though the channel counts sum to three.
+If only the first channel had returns, selecting returns on the second must
+keep that channel selected. A total across both channels fails the check.
+Report which interactions were exercised in the actual artifact and which
+were only simulated.
+
 ## Deliver
 
 Apply the [completion report](../references/analytical-design.md#completion-evidence)
